@@ -1,0 +1,22 @@
+section>.row:first-child:has(>#adjustMap){height:auto;flex-wrap:wrap;gap:4px}
+#adjustMap{height:30px;padding:0 6px;font-size:12px}
+#adjustMap:has(span){order:1;flex:1 0 100%;height:auto;min-height:30px;justify-content:space-between;color:var(--green);background:var(--pale)}
+#adjustMap span{font-variant-numeric:tabular-nums;white-space:normal;text-align:right;line-height:1.4;overflow-wrap:anywhere}
+#tileSource{max-width:80px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Keep the model visible and sharp while the tiles move. */
+#modal:has(#mapAdjustForm){width:min(304px,96vw);margin:0;inset:auto auto 12px min(2vw,8px);padding:14px}
+#modal:has(#mapAdjustForm)::backdrop{background:transparent;backdrop-filter:none}
+#mapAdjustForm p{font-size:13px;margin:7px 0 12px}
+#mapAdjustForm .row{gap:4px;margin:6px 0}
+#mapAdjustForm label{flex:1}
+#mapAdjustForm input{margin:0;width:36%;height:34px;min-width:0;text-align:center;font-variant-numeric:tabular-nums}
+#mapAdjustForm [data-step]{width:32px;height:34px;padding:0;font-size:18px;color:var(--green);background:var(--pale)}
+#mapAdjustForm [data-step]:hover{background:#ccece4}
+#mapAdjustForm small{margin:10px 0}
+#mapAdjustForm footer{margin-top:12px;gap:4px;flex-wrap:wrap}
+#mapAdjustForm footer button{font-size:13px;padding:0 9px}
+#resetMap{margin-right:auto;color:var(--green)}
+@media(max-width:760px){
+  body:has(#modal[open] #mapAdjustForm) #panel{visibility:hidden}
+}

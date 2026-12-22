@@ -1,0 +1,123 @@
+#coordTools{display:flex;align-items:center;height:39px}
+#coordTools button{height:100%;padding:0 10px;color:var(--ink);font-size:13px}
+#coordTools button:hover{background:#f1f7f6}
+#coordTools #coordToggle{gap:6px;border-radius:9px 0 0 9px}
+#coordTools #coordToggle[aria-pressed=true]{background:var(--green);color:white}
+#coordTools #coordMenuButton{padding:0 6px;border-left:1px solid var(--line);border-radius:0 9px 9px 0}
+#coordMenuButton svg{width:16px}
+#coordMenu{top:48px;right:0;width:257px;max-height:calc(100dvh - var(--top) - 83px);overflow:auto;touch-action:pan-y}
+#coordMenu .row{justify-content:space-between;gap:4px}
+#coordMenu #coordAll{width:auto;font-size:12px;color:var(--green)}
+#coordMenu [data-coord]{gap:10px;margin:2px 0}
+#coordMenu [data-coord] svg:last-child{margin-left:auto}
+#coordMenu [aria-pressed=false] svg:last-child{visibility:hidden}
+#coordInfo{padding:10px;line-height:1.45;margin:2px 0 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#coordSetup{color:var(--green)}
+#refName{overflow-wrap:anywhere;font-weight:600;color:var(--green)}
+#coordOverlay,#coordDrawing{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#coordLeader{fill:none;stroke:#173b4e;stroke-width:1.5;stroke-dasharray:4 3;filter:drop-shadow(0 0 1px white)}
+#coordMark{filter:drop-shadow(0 1px 2px #0d26383d)}
+#coordMark path{stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#coordMark text{fill:currentColor;text-anchor:middle;font-size:12px;font-weight:750;stroke:white;stroke-width:3;paint-order:stroke}
+#coordNorth{color:#006c64}
+#coordAxis{color:#b54c00}
+#coordMark .coord-ring{fill:#fffe;stroke:#143c4d;stroke-width:1.6}
+#coordMark .coord-cross{stroke-width:1.5}
+#coordCard{
+ position:absolute;top:0;left:0;width:min(241px,calc(100% - 75px));padding:0 12px 9px;
+ background:#fffffff7;box-shadow:0 2px 14px #18384524,0 0 0 1px #24404f17;
+ border-radius:10px;color:var(--ink);font-size:12px;font-variant-numeric:tabular-nums;
+}
+.coord-caption,.coord-line>div:first-child,.coord-values,.coord-delta{display:flex;align-items:center;gap:6px}
+.coord-caption{margin:0 -12px;padding:8px 12px;color:#fff;background:#153b49;border-radius:10px 10px 0 0}
+.coord-caption strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#coordCard svg{width:16px;height:16px;flex:none}
+.coord-line{padding-top:8px}
+.coord-line:not([hidden])~.coord-line{margin-top:7px;border-top:1px solid var(--line)}
+.coord-line strong{font-weight:650}
+.coord-line>div:first-child span{font-size:11px;margin-left:auto;color:var(--soft)}
+#coordSource svg,#coordSource b{color:#ad4b08}
+#coordGrid svg,#coordGrid b{color:#007565}
+#coordRotation svg,#coordRotation>div:first-child span{color:#31569d}
+#coordRotation>div:first-child span{font-weight:650;font-size:13px}
+.coord-values{justify-content:space-between;row-gap:3px;margin-top:4px;flex-wrap:wrap}
+.coord-values span{white-space:nowrap}
+.coord-values b{margin-right:4px;font-size:11px}
+.coord-delta{font-size:11px;color:var(--soft);justify-content:space-between;margin:3px 0 0 22px}
+#coordFoot{font-size:11px;margin:7px 0 0;line-height:1.32}
+#coordFoot.offscreen:before{content:'Off screen · ';font-weight:600;color:#97500c}
+#viewport:has(#coordOverlay:not([hidden])) #hints{display:none}
+#coordOverlay.near-scale:not([hidden])~#scale{display:none}
+@media(max-width:920px){
+ #coordToggle span{display:none}
+ .viewtop{gap:6px}
+ #coordMenu{right:auto;left:0}
+}
+@media(max-width:390px){
+ #camera #cameraName{display:none}
+ #coordTools #coordToggle{padding-inline:7px}
+}
+@media(max-height:510px) {
+ #coordCard{font-size:11px;width:min(219px,calc(100% - 75px))}
+ .coord-line{padding-top:4px}
+ .coord-line:not([hidden])~.coord-line{margin-top:3px}
+ #coordFoot{margin-top:3px}
+}
+
+#coordModels{border-bottom:1px solid var(--line);padding-bottom:8px}
+#coordCount{margin:0 8px 0 0;font-size:11px}
+#coordBadge{font-size:11px;background:#fff;color:#00695e;padding:3px 5px;border-radius:10px;min-width:18px;font-variant-numeric:tabular-nums}
+.coord-scope{background:#edf2f4;padding:3px;display:flex;border-radius:8px}
+#coordMenu .coord-scope button{width:auto;flex:auto;justify-content:center;font-size:12px;padding:0 6px;min-height:32px}
+#coordMenu .coord-scope [aria-pressed=true]{background:white;box-shadow:0 1px 4px #17313622}
+#coordLinks{position:absolute;inset:0;width:100%;height:100%;fill:none}
+#coordLinks path,#coordLinks circle{stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#coordLinks circle{fill:white}
+#coordLinks .coord-trace{stroke-width:1.5;stroke-dasharray:4 3}
+#coordLinks.tracing>g:not(.traced){opacity:.23}
+#coordLinks .traced circle{stroke-width:4}
+#coordLinks .traced path{stroke-width:2.6;stroke-dasharray:none}
+.coord-entry{
+  position:absolute;left:0;top:0;width:238px;pointer-events:auto;cursor:default;
+  background:#fffffff7;box-shadow:0 2px 10px #1838451f,0 0 0 1px #24404f17;
+  border-radius:9px;color:var(--ink);font-size:12px;line-height:1.35;font-variant-numeric:tabular-nums;
+}
+.coord-entry:hover,.coord-entry:focus-visible{outline:2px solid var(--tone);outline-offset:1px}
+.coord-entry .coord-caption{margin:0;padding:6px 9px;background:var(--tone);border-radius:9px 9px 0 0;line-height:1.28}
+.coord-entry .coord-caption strong{white-space:normal;overflow-wrap:anywhere;font-weight:600}
+.coord-entry .coord-caption b{flex:none;text-align:center;min-width:18px;font-size:11px;background:white;color:var(--tone);padding:2px 4px;border-radius:5px}
+.coord-entry.outside .coord-caption b{background:transparent;color:white;box-shadow:inset 0 0 0 1px white}
+.coord-data{padding:6px 10px 7px}
+.coord-data .coord-values{gap:3px 8px;margin-top:1px}
+.coord-data .coord-values b{color:var(--green)}
+.coord-data .compare-source+.coord-values b{color:#a34506}
+.compare-grid,.compare-source,.compare-angle{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.compare-grid>span,.compare-angle>span,.compare-source>span{margin-left:auto}
+.compare-grid strong{color:#006e62}
+.compare-grid em{font-size:10px;font-weight:600;color:#96500e;font-style:normal}
+.compare-grid b{font-size:13px}
+.compare-angle{color:#294b86}
+.compare-angle svg{width:16px;height:16px}
+.compare-angle>span,.compare-source>span{font-size:11px;color:var(--soft)}
+.compare-source{color:#944212}
+.coord-data :is(.compare-angle,.compare-source):not(:first-child){border-top:1px solid var(--line);padding-top:4px;margin-top:4px}
+#coordCompare.dense #coordList{
+  position:absolute;left:10px;right:74px;bottom:30px;padding:5px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,234px),1fr));align-items:start;
+  gap:9px;pointer-events:auto;touch-action:pan-y;overflow:auto;overscroll-behavior:contain;
+  border-radius:12px;background:#e7eff2dd;box-shadow:0 2px 12px #17313624;
+  scroll-padding:6px;
+}
+#coordCompare.dense .coord-entry{position:relative;width:100%;max-width:420px}
+#coordCompare.dense.wide #coordList{
+  grid-template-columns:repeat(2,clamp(238px,31%,295px));justify-content:space-between;
+  pointer-events:none;background:none;box-shadow:none;scrollbar-width:thin;
+}
+#coordCompare.dense.wide .coord-entry{touch-action:pan-y}
+#coordCompare.dense .coord-entry .coord-caption{position:sticky;top:-5px}
+@media(max-width:760px){
+  #coordCompare.dense #coordList{right:58px}
+}
+@media(max-width:390px){
+  #coordTools #coordToggle{gap:4px}
+}

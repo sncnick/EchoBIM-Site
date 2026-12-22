@@ -1,0 +1,15 @@
+**
+!node_modules/
+!node_modules/**
+!package.json
+!package-lock.json
+!LICENSE
+!THIRD_PARTY.md
+!licenses/
+!licenses/**
+!lib/
+!lib/**
+!public/
+!public/**
+!server.cjs
+**/.DS_Store

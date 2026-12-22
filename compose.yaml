@@ -1,0 +1,29 @@
+name: echobim-site
+services:
+  site:
+    image: echobim-site:0.6.1
+    pull_policy: never
+    build:
+      context: .
+      network: none
+    ports:
+      - "127.0.0.1:${SITE_PORT:-47381}:4318"
+    init: true
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:rw,noexec,nosuid,size=64m"]
+    environment:
+      OFFLINE_ONLY: "${OFFLINE_ONLY:-0}"
+    volumes:
+      - workspace:/data
+      - ./tiles:/tiles:ro
+      - type: bind
+        source: ${NATIVE_TILE_DIR:-./empty}
+        target: /native
+        read_only: true
+        bind:
+          create_host_path: false
+volumes:
+  workspace:

@@ -1,0 +1,115 @@
+EchoBIM Free Use and No Resale License 1.0
+
+Original project attribution
+EchoBIM
+Copyright in each contribution remains with its respective rights holder.
+
+1. Scope
+
+This license covers the original EchoBIM application code, in source and
+executable form, that its rights holders make available under these terms.
+"Software" includes that code, protectable portions of it, and versions that
+modify, translate, port, rename or incorporate it. A different product name,
+interface, delivery method or file format does not remove these conditions.
+Each rights holder grants permission only for rights they control.
+
+Third-party components, including Godot, Node.js, web-ifc and other libraries,
+remain under their own licenses. Nothing here limits rights granted under
+those licenses, including rights to obtain, modify or distribute covered
+source. Keep the applicable third-party notices and source instructions.
+See THIRD_PARTY.md in the runtime or docs/THIRD_PARTY.md in the source tree.
+
+This license grants no rights to third-party data, maps, API services, keys,
+client files, example models, or separate brand artwork. It grants no right
+to use a name, logo or trademark as your own brand or to imply endorsement.
+You may identify EchoBIM as the original project and provide attribution.
+
+2. Permissions
+
+Subject to these terms, each rights holder grants any person or organization
+a worldwide, non-exclusive, royalty-free copyright license to use, run,
+study, copy, build and modify the Software, and to share it or make its
+functions available to others free of charge as described below.
+
+Individuals and businesses may use and modify the Software for private,
+educational, internal and commercial work. You may deploy it for your staff
+and contractors to perform your organization's work. You may keep internal
+changes private. This license imposes no requirement to publish source code.
+
+3. No resale or paid access
+
+You may not require or receive payment or other consideration in exchange
+for supplying a copy of the Software or the ability to operate it. This
+applies to original and modified versions, directly or through another party.
+In particular, you may not do any of the following.
+
+  - Sell, resell, rent, lease or charge a license, download, distribution,
+    activation, update or per-seat fee for the Software.
+  - Charge for access to its functions through a website, hosted service,
+    remote desktop, API, subscription, paid tier or usage-based plan.
+  - Make a purchase, membership, donation, paid service or other paid
+    bundle a condition of receiving or operating the Software. Listing the
+    Software as a free item in a required paid package does not avoid this
+    restriction.
+
+An independent free version elsewhere does not permit you to charge for
+your copy, modifications or hosted access.
+
+4. Paid work and project outputs
+
+You may charge for professional work performed using the Software, including
+BIM modelling, design, coordination, analysis and consulting. You may charge
+for deliverables such as models, drawings, quantities, images and reports.
+This license places no conditions on your inputs or outputs merely because
+you process them with the Software. If a deliverable includes the Software
+itself, these terms still apply to the included Software. Rights in third-party
+materials remain subject to their own terms.
+
+You may pay staff and contractors for their work. You may charge for genuine
+optional services such as training, installation or support, and accept
+voluntary donations, provided payment buys no copy, feature, update or access
+to the Software. Ordinary spending on computers, internet or infrastructure
+to run your own copy is permitted.
+
+5. Free sharing and changes
+
+When you share source or executable copies, including modified versions,
+you must meet all of these conditions.
+
+  - Give each recipient this complete, unchanged license. Keep the EchoBIM
+    project attribution and all applicable copyright, credit and license
+    notices. Make them easy to find with the copy.
+  - Clearly identify a modified version as unofficial. Include a dated
+    summary of your changes in a visible notice or accompanying file.
+    Do not present your changes as the work of the original authors.
+  - Share the covered code, including your distributed changes to it, under
+    this same license. Do not grant resale rights or impose terms that
+    remove any permission or condition in this license. Ensure you have
+    authority to grant these rights in your changes.
+
+If you let people outside your organization operate the Software remotely,
+provide the same attribution, license and applicable change notice through
+an accessible link or screen. Remote use must be free under section 3.
+This does not require you to supply a copy of the Software to remote users.
+
+Each recipient receives permission directly from the respective rights
+holders under these terms. All later sharing remains subject to these terms.
+
+6. Limits and termination
+
+Rights outside this grant remain with their holders. This license does not
+limit exceptions or other rights that apply independently under law. If you
+breach a condition, your rights under this license end automatically. Stop
+activities that depend on those rights. Recipients who comply retain their
+own rights to copies they lawfully received. A rights holder may separately
+authorize uses of the rights they control in writing.
+
+7. Warranty and responsibility
+
+The Software is provided as is, without warranties to the extent permitted
+by law. It does not certify engineering results or regulatory compliance.
+Independently verify models, measurements and calculations before relying
+on them. To the extent permitted by law, the rights holders disclaim
+liability for loss arising from use of the Software. Nothing here excludes
+or limits liability or statutory protections that cannot lawfully be
+excluded or limited.

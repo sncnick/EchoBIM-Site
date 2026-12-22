@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>EchoBIM Site</title>
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="icon" href="/echo-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/echo-256.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/layer-panel.css">
+<link rel="stylesheet" href="/map-adjust.css">
+<link rel="stylesheet" href="/section-folds.css">
+<link rel="stylesheet" href="/model-batch.css">
+<link rel="stylesheet" href="/coordinates.css">
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","three/addons/":"/vendor/addons/"}}</script>
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="/echo-128.png" alt="" width="36" height="36">EchoBIM<span>Site</span></div>
+  <div class="headsep"></div>
+  <button class="project plain" id="picker" aria-expanded="false" aria-controls="projects">
+    <i data-icon="folder"></i><strong id="filename">Local models</strong><span class="tag" id="sample" hidden>Example</span><i data-icon="down"></i>
+  </button>
+  <div id="projects" class="popover" hidden>
+    <div class="row"><button id="manageLibrary"><i data-icon="select"></i>Select models</button><button id="browse"><i data-icon="upload"></i>Import files</button></div>
+    <div id="catalog"></div>
+  </div>
+  <div class="grow"></div>
+  <span class="local"><b></b>Local workspace</span>
+  <button class="square plain" id="help" title="Help and shortcuts" aria-label="Help and shortcuts"><i data-icon="help"></i></button>
+  <button class="primary" id="import"><i data-icon="upload"></i>Import<span class="wide"> models</span></button>
+  <input type="file" multiple accept=".ifc,.frag" id="file" hidden>
+</header>
+<main>
+<aside id="panel">
+  <div class="sidehead"><h1>Site setup</h1><button class="square plain" id="closepanel" title="Hide site setup" aria-label="Hide site setup"><i data-icon="side"></i></button></div>
+  <div class="scroll">
+    <section>
+      <div class="row"><i data-icon="target"></i><h2>Coordinates</h2><button id="edit" class="plain" title="Edit placement"><i data-icon="edit"></i>Edit</button></div>
+      <div class="row crs"><span>Hong Kong 1980 Grid</span><span class="code">EPSG:2326</span></div>
+      <div id="coords">
+        <div><small>Easting <span>m</span></small><output id="east">—</output></div>
+        <div><small>Northing <span>m</span></small><output id="north">—</output></div>
+        <div><small>Lowest point <span>mPD</span></small><output id="height">—</output></div>
+        <div><small>Rotation</small><output id="rotation">—</output></div>
+      </div>
+      <div id="method"></div>
+      <details id="storeys" hidden><summary></summary><div></div></details>
+    </section>
+    <section>
+      <div class="row"><i data-icon="tiles"></i><h2>LandsD tiles</h2><span class="code" id="tileSource" hidden></span><button id="adjustMap" class="plain" hidden>Align</button><button class="square plain" id="refresh" title="Reload local tiles" aria-label="Reload local tiles"><i data-icon="reload"></i></button></div>
+      <div class="row meta"><span>Coverage</span><span id="dimensions"></span></div>
+      <div class="segments" id="factors" aria-label="Coverage multiplier" role="group">
+        <button data-factor="1">1×</button><button data-factor="2" aria-pressed="true">2×</button><button data-factor="3">3×</button><button data-factor="4">4×</button>
+      </div>
+      <div class="row tileinfo"><span id="tilecount"></span><button id="extent" class="plain" aria-pressed="false" title="Show coverage outline"><i data-icon="area"></i>Extent</button></div>
+      <button id="fetch" class="outline"><i data-icon="download"></i>Download missing tiles</button>
+    </section>
+    <section id="spotPanel" hidden>
+      <div class="row"><i data-icon="target"></i><h2>Spotlight</h2><span id="spotCount"></span></div>
+      <div class="row" id="spotLayer"><span id="spotName"></span><span id="spotHidden" hidden>Hidden</span></div>
+      <div class="segments" id="spotMode" role="group" aria-label="Spotlight centre">
+        <button data-spot="main" aria-pressed="true" title="Centre the spotlight on the main building or cluster">Main body</button>
+        <button data-spot="whole" aria-pressed="false" title="Include the full model, including site geometry">Whole model</button>
+      </div>
+      <div class="row spot-size">
+        <label for="spotSize">Size</label>
+        <input id="spotSize" type="range" min="25" max="300" step="5" value="100" aria-label="Spotlight size">
+        <output id="spotValue" for="spotSize">100%</output>
+        <button id="spotReset" class="plain square" title="Reset size to 100%" aria-label="Reset spotlight size to 100%"><i data-icon="reload"></i></button>
+      </div>
+      <div class="row spot-stats"><small id="stream"></small><small id="spotLoading"></small></div>
+    </section>
+    <section id="layerSection">
+      <div class="row"><i data-icon="layers"></i><h2>Layers</h2><button id="manageLayers" aria-haspopup="dialog"><i data-icon="select"></i>Manage</button></div>
+      <div id="layers"></div>
+    </section>
+  </div>
+  <div class="sidefoot">
+    <a id="export" class="plain" hidden><i data-icon="save"></i>Save Frag<span></span></a>
+    <button class="plain" id="about"><i data-icon="info"></i>About EchoBIM Site</button>
+  </div>
+</aside>
+<div id="viewport">
+  <canvas id="canvas" tabindex="0" aria-label="3D workspace"></canvas>
+  <div id="coordOverlay" hidden>
+    <svg id="coordDrawing" aria-hidden="true">
+      <path id="coordLeader"/>
+      <g id="coordMark">
+        <circle r="7" class="coord-ring"/>
+        <path class="coord-cross" d="M-11 0H11M0 -11V11"/>
+        <g id="coordNorth"><path d="M0 0H40M32 -4L40 0 32 4"/><text>N</text></g>
+        <g id="coordAxis"><path d="M0 0H24M17 -4L24 0 17 4"/><text>X</text></g>
+        <circle r="3" fill="white" stroke="#123046"/>
+      </g>
+    </svg>
+    <div id="coordCard">
+      <div class="coord-caption"><i data-icon="target"></i><strong id="coordName"></strong></div>
+      <div id="coordSource" class="coord-line"></div>
+      <div id="coordGrid" class="coord-line"></div>
+      <div id="coordRotation" class="coord-line"></div>
+      <small id="coordFoot"></small>
+    </div>
+    <div id="coordCompare" hidden>
+      <svg id="coordLinks" aria-hidden="true"></svg>
+      <div id="coordList" role="list" aria-label="Coordinate comparison"></div>
+    </div>
+  </div>
+  <div id="emptyScene" hidden>
+    <i data-icon="layers"></i><h1>No models in this scene</h1>
+    <p>Choose local models or drop IFC and Frag files here.</p>
+    <button id="openLibrary" class="primary">Select models</button>
+  </div>
+  <div class="viewtop">
+    <button id="expand" class="float square" aria-label="Open site setup" title="Site setup"><i data-icon="side"></i></button>
+    <button class="float" id="camera" aria-expanded="false"><i data-icon="cube"></i><span id="cameraName">Perspective</span><i data-icon="down"></i></button>
+    <div id="coordTools" class="float" hidden>
+      <button id="coordToggle" aria-pressed="false" aria-controls="coordOverlay" aria-label="Model coordinates" title="Show model coordinates"><i data-icon="axes"></i><span>Coordinates</span><b id="coordBadge" hidden></b></button>
+      <button id="coordMenuButton" title="Choose coordinate labels" aria-label="Choose coordinate labels" aria-controls="coordMenu" aria-expanded="false"><i data-icon="down"></i></button>
+    </div>
+    <div id="coordMenu" class="popover" hidden>
+      <div id="coordModels">
+        <div class="row"><h4>Compare models</h4><small id="coordCount"></small></div>
+        <div class="coord-scope" role="group" aria-label="Models to label">
+          <button id="coordActive" aria-pressed="true">Active</button>
+          <button id="coordVisible" aria-pressed="false">All visible</button>
+          <button id="coordChoose" aria-pressed="false" aria-haspopup="dialog">Choose…</button>
+        </div>
+      </div>
+      <div class="row"><h4>Coordinate labels</h4><button id="coordAll">All fields</button></div>
+      <button data-coord="source" aria-pressed="false"><i data-icon="axes"></i>Revit / IFC source<i data-icon="check"></i></button>
+      <button data-coord="grid" aria-pressed="false"><i data-icon="grid"></i>HK1980 grid<i data-icon="check"></i></button>
+      <button data-coord="rotation" aria-pressed="false"><i data-icon="angle"></i>Model rotation<i data-icon="check"></i></button>
+      <small id="coordInfo"></small>
+      <button id="coordSetup"><i data-icon="edit"></i>Set Revit reference…</button>
+    </div>
+    <div class="popover" id="cameraMenu" hidden>
+      <h4>Projection</h4>
+      <button data-projection="perspective" aria-pressed="true">Perspective</button>
+      <button data-projection="orthographic">Orthographic</button>
+      <h4>View</h4>
+      <button data-view="iso">Isometric <kbd>I</kbd></button><button data-view="top">Top <kbd>T</kbd></button>
+      <button data-view="north">Front <kbd>N</kbd></button>
+    </div>
+  </div>
+  <button class="float" id="compass" aria-label="Top view, north up" title="Top view, north up (T)">
+    <svg viewBox="0 0 60 60"><g id="dial"><text x="30" y="13" fill="currentColor" text-anchor="middle" font-size="10" font-weight="700">N</text>
+    <path d="M30 16 38 39 30 34 22 39Z" fill="#008574"/><path d="M30 16V34L38 39Z" fill="#12444b"/>
+    <path d="M9 30h4M47 30h4M30 47v4" stroke="#809195" stroke-linecap="round" stroke-width="1.8"/>
+    </g></svg>
+  </button>
+  <div class="toolbar">
+    <div class="float">
+      <button class="square" id="zoomIn" title="Zoom in (+)" aria-label="Zoom in"><i data-icon="plus"></i></button>
+      <button class="square" id="zoomOut" title="Zoom out (−)" aria-label="Zoom out"><i data-icon="minus"></i></button>
+    </div>
+    <div class="float">
+      <button class="square" id="fit" title="Fit model (F)" aria-label="Fit model"><i data-icon="fit"></i></button>
+      <button class="square" id="fitAll" title="Fit all layers" aria-label="Fit all layers"><i data-icon="all"></i></button>
+      <button class="square" id="home" title="Reset view" aria-label="Reset view"><i data-icon="home"></i></button>
+    </div>
+    <button class="float square" id="full" title="Full screen" aria-label="Full screen"><i data-icon="full"></i></button>
+  </div>
+  <div id="scale"><span></span><div></div></div>
+  <div id="hints" class="float"><i data-icon="orbit"></i>Orbit <em>Drag</em><b></b><i data-icon="hand"></i>Pan <em>Shift + drag</em><b></b><i data-icon="mouse"></i>Zoom <em>Scroll</em></div>
+  <div id="credit"></div>
+  <div class="float" id="progress" hidden><div class="row"><strong></strong><time></time></div><progress max="1"></progress><small></small></div>
+  <div id="notice" hidden>
+    <span id="noticeMessage" role="status" aria-atomic="true"></span>
+    <button id="noticeDetails" aria-haspopup="dialog" aria-controls="modal" hidden>Details</button>
+    <button id="noticeDismiss" aria-label="Dismiss" class="square"><i data-icon="x"></i></button>
+  </div>
+  <div id="drop" hidden><i data-icon="upload"></i>Add IFC or Frag models</div>
+</div>
+</main>
+<dialog id="modal" aria-labelledby="dialogtitle">
+  <div class="row"><h1 id="dialogtitle"></h1><button class="square plain" id="dismiss" title="Close" aria-label="Close"><i data-icon="x"></i></button></div>
+  <div id="dialogbody"></div>
+</dialog>
+</body></html>

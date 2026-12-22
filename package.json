@@ -1,0 +1,11 @@
+{
+  "name": "echobim-site-local",
+  "version": "0.6.1",
+  "private": true,
+  "type": "module",
+  "description": "Local HK1980 model and LandsD tile viewer",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {"node": ">=22.14.0"},
+  "scripts": {"start":"node start.cjs", "test":"node --test tests/*.test.cjs"},
+  "dependencies": {"@thatopen/fragments":"3.6.2","three":"0.182.0","web-ifc":"0.0.81"}
+}

@@ -1,0 +1,58 @@
+/* Model tree inside the existing site sidebar. Leave room for long IFC names
+   and keep the view controls in a fixed column as folders open and close. */
+.lp{font-size:13px;padding-bottom:5px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.lp button{height:30px;padding-inline:6px;gap:5px;font-size:12px}
+.lp button svg{width:16px;height:16px}
+.lp-bar,.lp-line,.lp-editor,.lp-details,.lp-assignment{display:flex;align-items:center;gap:4px}
+.lp-bar{gap:6px;margin:3px 0 8px}
+.lp-bar button{flex:1;color:var(--green);border:1px solid #d3e4e1}
+.lp-bar button:hover{background:var(--pale)}
+.lp-line{gap:0;margin-inline:-4px}
+.lp-row{border-radius:6px;padding:2px 0}
+.lp .lp-name{flex:1;min-width:0;justify-content:flex-start;font-size:13px;padding-left:4px}
+.lp-label{display:flex;min-width:0;flex:1}
+.lp-prefix{overflow:hidden;text-overflow:ellipsis}
+.lp-suffix{flex:none;max-width:87%;overflow:hidden;text-overflow:ellipsis}
+#panel.multi #modelLayers{max-height:clamp(220px,36dvh,450px);overflow:auto;scrollbar-width:thin;margin-inline:-5px;padding-inline:5px}
+.lp-bar{position:sticky;top:0;background:white;z-index:1;padding-block:3px}
+[data-alignment=preview] .lp-count{color:#995400;font-weight:650;font-size:14px}
+.lp-name svg{color:var(--green)}
+.lp-active .lp-name{background:var(--pale);color:var(--green);font-weight:620}
+.lp .lp-eye,.lp .lp-more{flex:none;color:var(--soft);padding:0;width:29px}
+.lp .lp-eye svg{width:18px;height:18px}
+.lp .lp-more{font-size:10px;letter-spacing:1px}
+.lp-more[aria-expanded=true]{background:#edf3f4;color:var(--ink)}
+.lp-level{padding-left:22px}
+.lp-off .lp-name,.lp-off .lp-name svg,.lp-off+.lp-members .lp-name,.lp-off+.lp-members .lp-name svg{color:var(--soft)}
+.lp-off+.lp-members{border-left-style:dashed}
+.lp-off+.lp-members .lp-level{opacity:.6}
+.lp-folder+.lp-folder{margin-top:5px}
+.lp-folder>.lp-row>.lp-line .lp-name{font-weight:640;gap:4px}
+.lp-name[aria-expanded] svg:first-child{width:13px}
+.lp-name[aria-expanded=false] svg:first-child{transform:rotate(-90deg)}
+.lp-count{font-size:11px;color:var(--soft);font-variant-numeric:tabular-nums}
+.lp-members{padding-left:12px;border-left:1px solid #d6e1e3;margin:2px 0 5px 7px}
+.lp-members .lp-row{position:relative}
+.lp-members .lp-row:before{position:absolute;content:"";width:8px;left:-13px;top:17px;border-top:1px solid #d6e1e3}
+.lp-empty,.lp-caption{color:var(--soft);font-size:12px;padding:8px 0}
+.lp-caption{font-weight:590;padding-bottom:4px}
+.lp-empty-root{display:none}
+.lp-dragging .lp-empty-root{display:block}
+.lp-dragging .lp-ungrouped,.lp-dragging .lp-folder{border-radius:6px;outline:1px dashed #9ac9c2;outline-offset:2px}
+.lp-dragging .lp-over{background:var(--pale);outline:2px solid var(--green)}
+.lp-editor,.lp-details{flex-wrap:wrap;background:#f4f8f9;border-radius:6px;padding:6px;margin:5px 0}
+.lp-editor input,.lp-assignment select{color:var(--ink);background:white;font:inherit;font-size:13px;flex:1;min-width:0;height:32px;border:1px solid #c9d9df;border-radius:5px;padding-inline:6px}
+.lp-submit{background:var(--green);color:white}
+.lp .lp-submit:hover{background:#006559;color:white}
+.lp-file{overflow-wrap:anywhere;line-height:1.4;font-size:12px;margin-bottom:3px}
+.lp-assignment{gap:8px;width:100%;padding:0 2px 3px;font-size:12px;color:var(--soft)}
+.lp-remove{color:#994428}
+.lp-remove:hover{background:#ffede6;color:#862d16}
+@media(pointer:coarse){
+  .lp button{height:36px}
+  .lp .lp-eye,.lp .lp-more{width:34px}
+  .lp-members .lp-row:before{top:20px}
+  .lp-editor input,.lp-assignment select{font-size:16px;height:38px}
+  .lp input[type=range]{height:23px}
+}
+@media(prefers-reduced-motion:reduce){.lp button{transition:none}}

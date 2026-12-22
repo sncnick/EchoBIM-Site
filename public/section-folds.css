@@ -1,0 +1,25 @@
+#foldAll{margin-left:auto}
+#panel .section-toggle{
+  width:100%;
+  min-height:32px;
+  height:auto;
+  padding:0;
+  gap:7px;
+  font:inherit;
+  letter-spacing:inherit;
+  justify-content:flex-start;
+}
+.section-toggle svg:first-child{color:var(--green);width:18px}
+.section-toggle svg:last-child{width:15px;color:var(--soft)}
+.section-toggle[aria-expanded=false] svg:last-child{transform:rotate(-90deg)}
+#panel .section-toggle:hover{background:transparent;color:var(--green)}
+#panel .is-folded{padding-block:7px}
+#panel .is-folded>.row:first-child{height:auto;min-height:32px}
+/* Keep the map actions together. The source badge can wrap on small screens. */
+#tileSource{order:1}
+#panel .is-folded #tileSource{display:none}
+#panel .row:has(>#adjustMap) h2{flex:1 0 max-content}
+@media(pointer:coarse){
+  #panel .section-toggle{min-height:38px}
+  #panel .is-folded>.row:first-child{min-height:38px}
+}
